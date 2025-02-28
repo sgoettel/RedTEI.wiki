@@ -1,5 +1,3 @@
-# Installation
-
 To set up the RedTEI pipeline, follow these installation steps:
 
 1.  Clone the Repository:
