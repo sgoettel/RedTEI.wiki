@@ -1,5 +1,3 @@
-# Data Structure
-
 The Pushshift archives are provided in `.zst` format and contain NDJSON files. NDJSON (Newline Delimited JSON) is a format where each line is a valid JSON object. In the context of Pushshift archives, each JSON object represents a single Reddit comment.
 
 ## JSON Keys
