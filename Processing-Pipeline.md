@@ -1,5 +1,3 @@
-# Processing Pipeline
-
 RedTEI processes Reddit comments in three stages: filtering, extraction, conversion.  It offers two main processing modes that affect how comments are saved.
 
 ## Processing Modes
