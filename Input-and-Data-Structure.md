@@ -1,4 +1,4 @@
-The Pushshift archives are provided in `.zst` format and contain NDJSON files. NDJSON (Newline Delimited JSON) is a format where each line is a valid JSON object. In the context of Pushshift archives, each JSON object represents a single Reddit comment.
+RedTEI works with Pushshift data, so the following explanations refer to the Pushshift structure as input. [Pushshift archives](https://academictorrents.com/details/1614740ac8c94505e4ecb9d88be8bed7b6afddd4) are provided in `.zst` format and contain NDJSON files. NDJSON (Newline Delimited JSON) is a format where each line is a valid JSON object. In the context of Pushshift archives, each JSON object represents a single Reddit comment.
 
 ## JSON Keys
 
