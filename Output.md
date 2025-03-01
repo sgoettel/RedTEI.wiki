@@ -1,4 +1,4 @@
-After successfully executing the pipeline, the generated JSON and XML files are stored in a structured directory within the `subreddits/` folder in the project root.
+After successfully running the pipeline, the generated JSON and XML files are stored in a structured directory within the `subreddits/` folder in the project root.
 
 The base output directory is `subreddits/`. Within this directory, the pipeline creates a folder named according to the subreddit and the processing mode used:
 
