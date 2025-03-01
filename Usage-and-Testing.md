@@ -21,6 +21,16 @@ For processing multiple files, just provide multiple `.zst` files as input to `r
 
 → Right after the XML validation, an additional check compares the processed and stored JSON objects with those in the filtered `.zst` file to confirm that the conversion was likely successful.
 
+## Examples
+
+In the [examples/demo](https://github.com/sgoettel/RedTEI/tree/master/examples/demo) directory, you’ll find sample JSON files in two folders: `grouped` and `ungrouped`. To see the conversion process, run:
+
+```bash
+python -m extractor.json2xml
+```
+
+The JSON samples will be processed and converted into XML files in their respective folders (`grouped` or `ungrouped`).
+
 ## Testing
 
 To execute the tests, navigate to the root directory of the repository and run:
