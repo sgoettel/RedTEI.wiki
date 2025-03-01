@@ -1,7 +1,7 @@
 # RedTEI Documentation
 
 ## Introduction
-- [About RedTEI (Background & Goals)](About-RedTEI)
+- [About RedTEI (Background & Goals)](Introduction)
 
 ## Installation
 - [Installation](Installation)
