@@ -19,6 +19,8 @@ To run the main pipeline script `run.py`, you need to provide the path to one or
 
 For processing multiple files, just provide multiple `.zst` files as input to `run.py`.
 
+→ Right after the XML validation, an additional check compares the processed and stored JSON objects with those in the filtered `.zst` file to confirm that the conversion was likely successful.
+
 ## Testing
 
 To execute the tests, navigate to the root directory of the repository and run:
