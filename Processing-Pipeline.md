@@ -68,45 +68,33 @@ The scripts `comment_tree.py` and `comment_processing.py` work together to extra
 *   **Filename Convention:** JSON files are named using a combination of the `link_id` and the `id` of the comment, separated by an underscore and with the `.json` extension. For example, a comment with `link_id` `10wugax` and `id` `jepcf1r` would be named `10wugax_jepcf1r.json`.
 
 ---
-
 ### 3. Conversion to XML
 
 **Script:** `json2xml.py`
 
-The `json2xml.py` script performs the final step of the pipeline: converting the JSON files generated in the previous step into TEI-XML format. The structure of the resulting XML files is influenced by the processing mode selected (grouped or no-group).
+This script converts the JSON files into TEI-XML format. The XML structure depends on the processing mode:
 
 **Grouped Mode (default):**
 
-*   **One XML File per Thread:** For each thread (represented by a JSON file), the script creates one corresponding XML file.
-*   **TEI Header:** Each XML file starts with a TEI header (`<teiHeader>`) that contains metadata about the thread. This metadata is extracted from the first comment in the JSON file and includes:
-    *   Title of the thread (derived from `link_id`)
-    *   Subreddit name
-    *   Date of the last comment in the thread
-    *   URL of the Reddit thread
-*   **XML Body Structure:** The XML body (`<text><body/>`) contains the comment data.
-    *   Comments are enclosed within a `<div type="comments"><list>...</list></div>` structure.
-    *   Each individual comment is represented as an `<item>` element within the `<list>`.
-    *   Each `<item>` element contains:
-        *   The comment text itself.
-        *   A `<date>` element indicating the comment's creation date.
-        *   A `<name>` element specifying the author's username.
-        *   A `source` attribute on the `<item>` element, containing the URL of the comment on Reddit.
-        *   Line breaks within the comment text are encoded using `<lb/>` elements in the XML.
+*   Creates one XML file per thread.
+*   **TEI Header:** Contains metadata about the thread (title, subreddit, date of last comment, thread URL), extracted from the first comment in the JSON file.
+*   **XML Body:**
+    *   Comments are grouped in a `<list>` element within a `<div type="comments">`.
+    *   Each comment is represented as an `<item>` element within the `<list>`.
+    *   `<item>` elements contain:
+        *   Comment text
+        *   `<date>` (creation date)
+        *   `<name>` (author)
+        *   `source` attribute (comment URL)
+        *   Line breaks in the comment text are encoded as `<lb/>`.
 
 **No-Group Mode (`--no-group`):**
 
-*   **One XML File per Comment:**  For each individual comment (represented by a JSON file), the script generates a separate XML file.
-*   **TEI Header:** The TEI header in "no-group" mode contains more detailed metadata compared to the grouped mode. This includes:
-    *   Title of the thread (derived from `link_id`)
-    *   Subreddit name
-    *   Date of the comment
-    *   URL of the Reddit thread
-    *   URL of the specific comment
-*   **XML Body Structure:** The XML body in "no-group" mode is simpler.
-    *   Each comment is placed directly within the `<body>` as a `<p>` (paragraph) element.
-    *   The `<p>` element contains only the comment text.  It does not include `<item>`, `<list>`, `<date>`, or `<name>` elements within the comment body itself.
-    *   Line breaks in the comment text are again encoded as `<lb/>` elements.
+*   Creates one XML file per comment.
+*   **TEI Header:** Contains more detailed metadata about the comment and thread (title of the thread, subreddit, date of the comment, thread and comment URLs).
+*   **XML Body:**
+    *   Each comment is placed as a single `<p>` element directly in the `<body>`.
+    *   The `<p>` element contains the comment text. No `<item>`, `<list>`, `<date>`, or `<name>` elements in the comment body.
+    *   Line breaks in the comment text are encoded as `<lb/>`.
 
-**XML Validation:**
-
-After the conversion to XML, the `validate.py` script is used to check the validity of the generated XML files against a defined TEI schema (`tei_corpus.dtd`). This validation step ensures that the XML output is well-formed and conforms to the TEI guidelines.
+The script `validate.py` is used to check the validity of the XML files.
