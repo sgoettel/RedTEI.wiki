@@ -1,5 +1,3 @@
-# Welcome to the RedTEI wiki!
-
 RedTEI is a Python-based pipeline designed to transform Reddit comments from Pushshift archives into TEI-XML format. This wiki provides comprehensive documentation for the RedTEI pipeline, covering everything from installation and usage to explanations of the processing steps and data structures.
 
 A poster about RedTEI and the Reddit-d corpus has been created for DHd 2025 and is available on [Zenodo](https://zenodo.org/records/14944553).
