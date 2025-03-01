@@ -7,7 +7,7 @@
 - [Installation](Installation)
 
 ## Input and Data Structure
-- [JSON Keys](JSON-Keys)
+- [JSON Keys](Input-and-Data-Structure#json-keys)
 
 ## Processing Pipeline
 - [Processing Pipeline](Processing-Pipeline)
